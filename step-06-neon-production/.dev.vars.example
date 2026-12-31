@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+# Generate a high-entropy secret locally, e.g. `openssl rand -base64 32`,
+# and replace the placeholder values below for local use only.
+BETTER_AUTH_SECRET=replace-with-a-fresh-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+
+# Neon Postgres connection string for business data (use the -pooler host for the Worker).
+# For local dev this points at your dev branch, never main.
+DATABASE_URL=postgresql://user:password@ep-your-dev-branch-pooler.neon.tech/dbname?sslmode=require
+
+# For deployed secrets, run in your own terminal (never paste into a chat):
+# npx cf workers secrets update BETTER_AUTH_SECRET
+# npx cf workers secrets update BETTER_AUTH_URL
+# npx cf workers secrets update DATABASE_URL
